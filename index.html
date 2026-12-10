@@ -9,7 +9,6 @@
     <link id="appleTouchIcon" rel="apple-touch-icon" href="">
     <title>Mi Recetario</title>
 
-    <!-- Generador automático del icono nativo para pantalla de inicio de iPhone -->
     <script>
         (function() {
             try {
@@ -43,7 +42,6 @@
         })();
     </script>
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -77,7 +75,6 @@
         }
     </script>
 
-    <!-- Fuentes e Iconos -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
@@ -100,18 +97,15 @@
 </head>
 <body class="min-h-screen select-none sm:select-auto bg-cream text-stone-800">
 
-    <!-- Contenedor principal centrado tipo App Móvil -->
     <div class="max-w-lg mx-auto min-h-screen bg-cream shadow-xl sm:border-x sm:border-stone-200 relative flex flex-col">
 
-        <!-- =================================================================
-             PANTALLA 1: INICIO (Solo 2 botones grandes + Ajustes discretos)
-        ================================================================== -->
+        <!-- PANTALLA 1: INICIO -->
         <section id="viewHome" class="flex-1 flex flex-col justify-between p-6">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-stone-400 flex items-center gap-1.5">
-                    <i class="ph-fill ph-device-mobile text-olive-600 text-base"></i> 100% en tu teléfono
+                    <i class="ph-fill ph-device-mobile text-olive-600 text-base"></i> 100% en tu móvil
                 </span>
-                <button type="button" onclick="openSettingsModal()" class="p-2.5 rounded-2xl bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 active:scale-95 transition shadow-sm" title="Ajustes y Copia de Seguridad">
+                <button type="button" onclick="openSettingsModal()" class="p-2.5 rounded-2xl bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 active:scale-95 transition shadow-sm" title="Ajustes">
                     <i class="ph ph-gear text-xl"></i>
                 </button>
             </div>
@@ -123,11 +117,10 @@
                     </div>
                     <h1 class="font-display font-extrabold text-3xl text-stone-800 tracking-tight">Mi Recetario</h1>
                     <p class="text-sm text-stone-500 max-w-xs mx-auto leading-relaxed">
-                        Tus recetas ordenadas por tiempo disponible, método de cocción y tipo de plato.
+                        Tus recetas ordenadas por tiempo, forma de cocinar y tipo de plato.
                     </p>
                 </div>
 
-                <!-- LOS DOS BOTONES PRINCIPALES -->
                 <div class="space-y-4 max-w-sm mx-auto">
                     <button type="button" onclick="goToView('filters')" class="w-full bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.98] text-white p-5 rounded-3xl shadow-lg shadow-terracotta-500/25 flex items-center justify-between transition group cursor-pointer">
                         <div class="flex items-center gap-4 text-left">
@@ -136,7 +129,7 @@
                             </div>
                             <div>
                                 <span class="block font-display font-extrabold text-lg leading-tight">Ver Recetas</span>
-                                <span id="homeRecipesCount" class="text-xs text-terracotta-100 font-medium">Explorar por tiempo y tipo</span>
+                                <span id="homeRecipesCount" class="text-xs text-terracotta-100 font-medium">Ver recetas guardadas</span>
                             </div>
                         </div>
                         <i class="ph-bold ph-caret-right text-xl text-white/80 group-hover:translate-x-1 transition"></i>
@@ -149,7 +142,7 @@
                             </div>
                             <div>
                                 <span class="block font-display font-extrabold text-lg leading-tight">Añadir Receta</span>
-                                <span class="text-xs text-stone-500 font-medium">Pegar desde Gemini o YouTube</span>
+                                <span class="text-xs text-stone-500 font-medium">Pegar receta de Gemini</span>
                             </div>
                         </div>
                         <i class="ph-bold ph-caret-right text-xl text-stone-400 group-hover:translate-x-1 transition"></i>
@@ -158,32 +151,38 @@
             </div>
 
             <div class="text-center text-[11px] text-stone-400">
-                Sin suscripciones · Sin límites · Guardado local
+                Guardado en tu móvil
             </div>
         </section>
 
-        <!-- =================================================================
-             PANTALLA 2: FILTROS VISUALES (Slider tiempo + Método + Iconos)
-        ================================================================== -->
+        <!-- PANTALLA 2: FILTROS -->
         <section id="viewFilters" class="hidden flex-1 flex flex-col">
-            <header class="sticky top-0 z-20 bg-cream/95 backdrop-blur-md border-b border-stone-200/80 px-4 py-3.5 flex items-center justify-between">
-                <button type="button" onclick="goToView('home')" class="flex items-center gap-1.5 text-sm font-bold text-stone-600 hover:text-stone-900 py-1.5 px-2.5 rounded-xl hover:bg-stone-200/60 transition">
-                    <i class="ph-bold ph-arrow-left text-lg"></i> Inicio
+            <header class="sticky top-0 z-20 bg-cream/95 backdrop-blur-md border-b border-stone-200/80 px-4 py-3 flex items-center justify-between">
+                <button type="button" onclick="goToView('home')" class="flex items-center gap-1.5 text-sm font-bold text-stone-600 hover:text-stone-900 py-1 px-2 rounded-xl hover:bg-stone-200/60 transition">
+                    <i class="ph-bold ph-house text-lg"></i> Inicio
                 </button>
-                <h2 class="font-display font-extrabold text-base text-stone-800">¿Qué te apetece hoy?</h2>
+                <h2 class="font-display font-extrabold text-base text-stone-800">Elige cómo cocinar</h2>
                 <button type="button" onclick="openAddModal()" class="p-2 rounded-xl bg-terracotta-50 text-terracotta-600 hover:bg-terracotta-100 transition" title="Añadir receta">
                     <i class="ph-bold ph-plus text-lg"></i>
                 </button>
             </header>
 
-            <div class="p-5 space-y-6 flex-1 overflow-y-auto">
-                <!-- 1. SLIDER DE TIEMPO MÁXIMO -->
-                <div class="bg-white p-4 rounded-3xl border border-stone-200/90 shadow-sm space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-stone-500 uppercase tracking-wider flex items-center gap-1.5">
-                            <i class="ph-fill ph-clock text-terracotta-500 text-base"></i> Tiempo disponible
+            <div class="p-3.5 space-y-3.5 flex-1 overflow-y-auto">
+                <!-- 1. CÓMO QUIERES COCINAR (Placa, Horno, Airfryer y Todos al final) -->
+                <div class="space-y-1.5">
+                    <span class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider px-1">
+                        ¿Cómo quieres cocinar?
+                    </span>
+                    <div class="grid grid-cols-4 gap-1.5" id="visualMethodSelector"></div>
+                </div>
+
+                <!-- 2. TIEMPO DISPONIBLE (más estrecho) -->
+                <div class="bg-white px-3.5 py-2.5 rounded-2xl border border-stone-200/90 shadow-sm space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider flex items-center gap-1">
+                            <i class="ph-fill ph-clock text-terracotta-500 text-sm"></i> Tiempo disponible
                         </span>
-                        <span id="timeSliderLabel" class="font-display font-extrabold text-sm text-terracotta-600 bg-terracotta-50 px-3 py-1 rounded-full">
+                        <span id="timeSliderLabel" class="font-display font-extrabold text-xs text-terracotta-600 bg-terracotta-50 px-2.5 py-0.5 rounded-full">
                             Sin límite
                         </span>
                     </div>
@@ -196,69 +195,54 @@
                         step="1"
                         value="4"
                         oninput="handleTimeSlider(this.value)"
-                        class="w-full accent-terracotta-500 h-2 bg-stone-200 rounded-lg cursor-pointer"
+                        class="w-full accent-terracotta-500 h-1.5 bg-stone-200 rounded-lg cursor-pointer"
                     >
 
-                    <div class="flex justify-between text-[11px] font-semibold text-stone-500 px-0.5">
-                        <button type="button" onclick="setTimeStep(0)" class="py-1 px-1.5 hover:text-terracotta-600">15m</button>
-                        <button type="button" onclick="setTimeStep(1)" class="py-1 px-1.5 hover:text-terracotta-600">30m</button>
-                        <button type="button" onclick="setTimeStep(2)" class="py-1 px-1.5 hover:text-terracotta-600">45m</button>
-                        <button type="button" onclick="setTimeStep(3)" class="py-1 px-1.5 hover:text-terracotta-600">1h</button>
-                        <button type="button" onclick="setTimeStep(4)" class="py-1 px-1.5 hover:text-terracotta-600">Sin límite</button>
+                    <div class="flex justify-between text-xs font-bold text-stone-600 px-0.5">
+                        <button type="button" onclick="setTimeStep(0)" class="py-0.5 px-1 hover:text-terracotta-600">15 minutos</button>
+                        <button type="button" onclick="setTimeStep(1)" class="py-0.5 px-1 hover:text-terracotta-600">30 minutos</button>
+                        <button type="button" onclick="setTimeStep(2)" class="py-0.5 px-1 hover:text-terracotta-600">45 minutos</button>
+                        <button type="button" onclick="setTimeStep(3)" class="py-0.5 px-1 hover:text-terracotta-600">1 hora</button>
+                        <button type="button" onclick="setTimeStep(4)" class="py-0.5 px-1 hover:text-terracotta-600">Sin límite</button>
                     </div>
                 </div>
 
-                <!-- 2. MÉTODO DE COCCIÓN (Placa, Horno, Airfryer) -->
-                <div class="space-y-2.5">
-                    <span class="block text-xs font-bold text-stone-500 uppercase tracking-wider px-1">
-                        ¿Cómo quieres cocinar?
+                <!-- 3. CATEGORÍAS COMPACTAS + VER TODAS -->
+                <div class="space-y-2">
+                    <span class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider px-1">
+                        Elige una categoría para ver recetas
                     </span>
-                    <div class="grid grid-cols-4 gap-2" id="visualMethodSelector"></div>
-                </div>
+                    <div class="grid grid-cols-4 gap-2" id="categoryGrid"></div>
 
-                <!-- 3. CUADRÍCULA DE CATEGORÍAS CON ICONOS GRANDES -->
-                <div class="space-y-2.5">
-                    <div class="flex items-center justify-between px-1">
-                        <span class="text-xs font-bold text-stone-500 uppercase tracking-wider">
-                            Elige una categoría para ver recetas
-                        </span>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="categoryGrid"></div>
-
-                    <!-- Botón para ver todas las recetas que cumplan tiempo y método -->
-                    <button type="button" onclick="selectCategoryAndShowResults('Todas')" class="w-full mt-2 bg-stone-800 hover:bg-stone-900 active:scale-[0.99] text-white font-display font-bold text-sm py-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-2 transition">
+                    <button type="button" onclick="selectCategoryAndShowResults('Todas')" class="w-full mt-1.5 bg-stone-800 hover:bg-stone-900 active:scale-[0.99] text-white font-display font-bold text-sm py-3 rounded-2xl shadow-sm flex items-center justify-center gap-2.5 transition">
                         <span>Ver todas las que encajan</span>
-                        <span id="matchingTotalBadge" class="bg-white/20 text-white text-xs px-2.5 py-0.5 rounded-full">0</span>
+                        <span id="matchingTotalBadge" class="bg-white/20 text-white text-base font-extrabold px-3 py-0.5 rounded-full">0</span>
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- =================================================================
-             PANTALLA 3: RESULTADOS FILTRADOS
-        ================================================================== -->
+        <!-- PANTALLA 3: RESULTADOS -->
         <section id="viewResults" class="hidden flex-1 flex flex-col pb-12">
             <header class="sticky top-0 z-20 bg-cream/95 backdrop-blur-md border-b border-stone-200/80 px-4 pt-3.5 pb-3 space-y-3">
                 <div class="flex items-center justify-between">
                     <button type="button" onclick="goToView('filters')" class="flex items-center gap-1.5 text-sm font-bold text-terracotta-600 hover:bg-terracotta-50 py-1.5 px-2.5 rounded-xl transition">
                         <i class="ph-bold ph-sliders-horizontal text-lg"></i> Cambiar filtros
                     </button>
-                    <button type="button" onclick="goToView('home')" class="text-xs font-semibold text-stone-500 hover:text-stone-800 px-2.5 py-1.5 rounded-xl hover:bg-stone-200/60 transition">
-                        Inicio
+                    <button type="button" onclick="goToView('home')" class="flex items-center gap-1 text-xs font-bold text-stone-600 hover:text-stone-900 px-2.5 py-1.5 rounded-xl hover:bg-stone-200/60 transition">
+                        <i class="ph-bold ph-house text-base"></i> Inicio
                     </button>
                 </div>
 
-                <!-- Resumen visual de los filtros activos -->
                 <div id="activeFilterSummary" class="flex flex-wrap items-center gap-1.5"></div>
 
-                <!-- Buscador rápido dentro de los resultados -->
                 <div class="relative">
                     <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-base"></i>
                     <input 
                         type="text" 
                         id="searchInput" 
                         oninput="handleSearch(this.value)"
-                        placeholder="Filtrar por ingrediente (ej. pollo, ajo...)" 
+                        placeholder="Buscar por ingrediente (ej. pollo, ajo...)" 
                         class="w-full pl-9 pr-9 py-2 bg-white border border-stone-200 rounded-xl text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-terracotta-500"
                     >
                     <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 p-1">
@@ -276,9 +260,7 @@
 
     </div>
 
-    <!-- =====================================================================
-         MODAL 1: VER DETALLE DE RECETA (Modo Supermercado y Cocina)
-    ====================================================================== -->
+    <!-- MODAL 1: DETALLE DE RECETA -->
     <div id="detailModal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center">
         <div class="bg-white w-full max-w-lg max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col animate-slide-up overflow-hidden">
             <div class="px-5 py-4 border-b border-stone-100 flex items-start justify-between gap-3 bg-cream/60">
@@ -286,8 +268,8 @@
                     <div class="flex flex-wrap items-center gap-1.5 mb-1.5" id="detailBadges"></div>
                     <h2 id="detailTitle" class="font-display font-extrabold text-xl text-stone-800 leading-snug"></h2>
                 </div>
-                <button type="button" onclick="closeDetailModal()" class="p-2 rounded-full bg-stone-100 text-stone-500 hover:bg-stone-200 shrink-0">
-                    <i class="ph-bold ph-x text-lg"></i>
+                <button type="button" onclick="closeDetailModal(); goToView('home');" class="p-2.5 rounded-xl bg-stone-100 text-stone-600 hover:bg-stone-200 shrink-0 transition" title="Inicio">
+                    <i class="ph-bold ph-house text-lg"></i>
                 </button>
             </div>
 
@@ -298,7 +280,7 @@
                     <div class="flex items-center justify-between mb-2.5">
                         <h3 class="font-display font-bold text-base text-stone-800 flex items-center gap-2">
                             <i class="ph-fill ph-shopping-cart text-olive-600 text-lg"></i>
-                            Ingredientes <span class="text-xs font-normal text-stone-400">(toca para tachar)</span>
+                            Ingredientes <span class="text-xs font-normal text-stone-400">(toca para marcar)</span>
                         </h3>
                         <button type="button" onclick="uncheckAllIngredients()" class="text-xs text-stone-400 hover:text-stone-600 underline">Desmarcar</button>
                     </div>
@@ -308,7 +290,7 @@
                 <div>
                     <h3 class="font-display font-bold text-base text-stone-800 flex items-center gap-2 mb-2.5">
                         <i class="ph-fill ph-list-numbers text-terracotta-500 text-lg"></i>
-                        Preparación rápida
+                        Pasos
                     </h3>
                     <div id="detailSteps" class="space-y-3 text-sm text-stone-700 leading-relaxed"></div>
                 </div>
@@ -316,7 +298,7 @@
 
             <div class="px-5 py-3.5 border-t border-stone-100 bg-stone-50 flex items-center justify-between gap-3">
                 <button type="button" id="deleteRecipeBtn" class="flex items-center gap-1.5 text-sm font-semibold text-red-600 hover:bg-red-50 px-3 py-2 rounded-xl transition">
-                    <i class="ph ph-trash text-lg"></i> Eliminar
+                    <i class="ph ph-trash text-lg"></i> Borrar
                 </button>
                 <button type="button" id="editRecipeBtn" class="flex items-center gap-1.5 text-sm font-semibold text-stone-700 bg-white border border-stone-200 hover:bg-stone-100 px-4 py-2 rounded-xl shadow-sm transition">
                     <i class="ph ph-pencil-simple text-lg"></i> Editar ficha
@@ -325,47 +307,38 @@
         </div>
     </div>
 
-    <!-- =====================================================================
-         MODAL 2: AÑADIR / EDITAR RECETA
-    ====================================================================== -->
+    <!-- MODAL 2: AÑADIR / EDITAR RECETA -->
     <div id="addModal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center">
         <div class="bg-white w-full max-w-lg max-h-[94vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col animate-slide-up overflow-hidden">
-            <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-cream/60">
+            <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-cream/60 shrink-0">
                 <h2 id="addModalTitle" class="font-display font-extrabold text-lg text-stone-800">Añadir nueva receta</h2>
-                <button type="button" onclick="closeAddModal()" class="p-2 rounded-full bg-stone-100 text-stone-500 hover:bg-stone-200">
-                    <i class="ph-bold ph-x text-lg"></i>
+                <button type="button" onclick="closeAddModal(); goToView('home');" class="p-2.5 rounded-xl bg-stone-100 text-stone-600 hover:bg-stone-200 transition" title="Inicio">
+                    <i class="ph-bold ph-house text-lg"></i>
                 </button>
             </div>
 
-            <div id="importTabsContainer" class="px-5 pt-3 bg-stone-50/70 border-b border-stone-200/70">
-                <div class="grid grid-cols-2 gap-1.5 p-1 bg-stone-200/70 rounded-xl text-xs font-semibold mb-3">
-                    <button type="button" onclick="switchAddTab('paste')" id="tabBtn-paste" class="py-2 px-2 rounded-lg bg-white text-stone-800 shadow-sm transition flex items-center justify-center gap-1.5">
-                        <i class="ph-fill ph-magic-wand text-terracotta-500"></i> Pegar de Gemini
-                    </button>
-                    <button type="button" onclick="switchAddTab('manual')" id="tabBtn-manual" class="py-2 px-2 rounded-lg text-stone-600 hover:text-stone-800 transition flex items-center justify-center gap-1.5">
-                        <i class="ph-bold ph-pencil-line"></i> Escribir a mano
-                    </button>
+            <div id="importTabsContainer" class="p-5 flex-1 overflow-y-auto flex flex-col justify-between gap-4">
+                <div class="space-y-2.5">
+                    <label for="rawPasteInput" class="block text-xs font-bold text-stone-700 uppercase tracking-wider">
+                        Pega aquí la receta que te ha dado Gemini
+                    </label>
+                    <textarea id="rawPasteInput" rows="6" placeholder="Pega aquí la receta copiada de Gemini..." class="w-full p-3.5 text-sm bg-cream/60 border border-stone-200 rounded-2xl focus:bg-white focus:outline-none focus:border-terracotta-500"></textarea>
                 </div>
-
-                <div id="tabPanel-paste" class="pb-3 space-y-2.5">
-                    <input type="url" id="rawUrlInput" placeholder="1. Pega aquí el enlace real de YouTube o blog (opcional)..." class="w-full px-3 py-2 text-xs bg-white border border-stone-300 rounded-xl focus:outline-none focus:border-terracotta-500">
-                    <textarea id="rawPasteInput" rows="3" placeholder="2. Pega aquí la receta que te ha dado Gemini..." class="w-full p-2.5 text-xs bg-white border border-stone-300 rounded-xl focus:outline-none focus:border-terracotta-500"></textarea>
-                    <button type="button" onclick="parseLocalText()" class="w-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-xs py-2.5 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition">
-                        <i class="ph-bold ph-sparkle"></i> Rellenar ficha automáticamente
-                    </button>
-                </div>
+                <button type="button" onclick="parseAndSaveDirectly()" class="w-full bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.99] text-white font-display font-bold text-base py-4 rounded-2xl shadow-lg shadow-terracotta-500/25 flex items-center justify-center gap-2 shrink-0 transition cursor-pointer">
+                    <i class="ph-bold ph-check-circle text-xl"></i> Guardar receta
+                </button>
             </div>
 
-            <form id="recipeForm" onsubmit="saveRecipe(event)" class="p-5 overflow-y-auto space-y-4 flex-1">
+            <form id="recipeForm" onsubmit="saveRecipe(event)" class="hidden p-5 overflow-y-auto space-y-4 flex-1">
                 <input type="hidden" id="editRecipeId">
 
                 <div>
                     <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Nombre de la receta *</label>
-                    <input type="text" id="fieldTitle" required placeholder="Ej. Salmón glaseado en Airfryer" class="w-full px-3.5 py-2.5 text-sm bg-cream/60 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:border-terracotta-500">
+                    <input type="text" id="fieldTitle" required class="w-full px-3.5 py-2.5 text-sm bg-cream/60 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:border-terracotta-500">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">¿Dónde se cocina? *</label>
+                    <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">¿Cómo se cocina? *</label>
                     <div class="grid grid-cols-3 gap-2">
                         <label class="cursor-pointer">
                             <input type="radio" name="method" value="Placa" class="peer hidden" checked>
@@ -403,24 +376,24 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Tiempo aprox. *</label>
-                        <input type="text" id="fieldTime" required placeholder="Ej. 20 min" value="20 min" class="w-full px-3.5 py-2.5 text-sm bg-cream/60 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:border-terracotta-500">
+                        <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Tiempo *</label>
+                        <input type="text" id="fieldTime" required value="20 min" class="w-full px-3.5 py-2.5 text-sm bg-cream/60 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:border-terracotta-500">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Enlace original (YouTube / Blog)</label>
+                    <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Enlace del vídeo</label>
                     <input type="url" id="fieldUrl" placeholder="https://..." class="w-full px-3.5 py-2 text-sm bg-cream/60 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:border-terracotta-500">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Ingredientes (uno por línea) *</label>
-                    <textarea id="fieldIngredients" required rows="4" placeholder="2 pechugas de pollo&#10;1 calabacín&#10;Aceite de oliva y sal" class="w-full p-3 text-sm bg-cream/60 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:border-terracotta-500"></textarea>
+                    <textarea id="fieldIngredients" required rows="4" class="w-full p-3 text-sm bg-cream/60 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:border-terracotta-500"></textarea>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Pasos resumidos</label>
-                    <textarea id="fieldSteps" rows="3" placeholder="1. Cortar los ingredientes en dados.&#10;2. Cocinar 12 minutos a 180ºC." class="w-full p-3 text-sm bg-cream/60 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:border-terracotta-500"></textarea>
+                    <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Pasos</label>
+                    <textarea id="fieldSteps" rows="3" class="w-full p-3 text-sm bg-cream/60 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:border-terracotta-500"></textarea>
                 </div>
 
                 <div class="pt-2">
@@ -432,61 +405,74 @@
         </div>
     </div>
 
-    <!-- =====================================================================
-         MODAL 3: AJUSTES Y COPIA DE SEGURIDAD
-    ====================================================================== -->
+    <!-- MODAL 3: AJUSTES -->
     <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center">
         <div class="bg-white w-full max-w-lg max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col animate-slide-up overflow-hidden">
             <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-cream/60">
                 <h2 class="font-display font-extrabold text-lg text-stone-800 flex items-center gap-2">
-                    <i class="ph-fill ph-shield-check text-olive-600"></i> Tus Datos y Ajustes
+                    <i class="ph-fill ph-shield-check text-olive-600"></i> Ajustes
                 </h2>
-                <button type="button" onclick="closeSettingsModal()" class="p-2 rounded-full bg-stone-100 text-stone-500 hover:bg-stone-200">
-                    <i class="ph-bold ph-x text-lg"></i>
+                <button type="button" onclick="closeSettingsModal(); goToView('home');" class="p-2.5 rounded-xl bg-stone-100 text-stone-600 hover:bg-stone-200 transition" title="Inicio">
+                    <i class="ph-bold ph-house text-lg"></i>
                 </button>
             </div>
 
             <div class="p-5 overflow-y-auto space-y-5">
                 <div class="bg-olive-50/70 border border-olive-200/80 p-4 rounded-2xl space-y-3">
                     <h3 class="font-display font-bold text-sm text-olive-700 flex items-center gap-1.5">
-                        <i class="ph-bold ph-floppy-disk"></i> Copia de Seguridad
+                        <i class="ph-bold ph-floppy-disk"></i> Copia y compartir
                     </h3>
                     <p class="text-xs text-stone-600 leading-relaxed">
-                        Tus recetas se guardan únicamente en la memoria de tu teléfono. Descarga una copia cuando quieras para no perderlas nunca.
+                        Envía tu lista por WhatsApp, correo o guarda un archivo de copia.
                     </p>
                     <div class="grid grid-cols-2 gap-2.5 pt-1">
-                        <button type="button" onclick="exportRecipes()" class="flex items-center justify-center gap-1.5 bg-olive-600 hover:bg-olive-700 text-white text-xs font-semibold py-2.5 px-3 rounded-xl shadow-sm transition">
-                            <i class="ph-bold ph-download-simple"></i> Exportar (.json)
+                        <button type="button" onclick="shareRecipesList()" class="flex items-center justify-center gap-1.5 bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold py-3 px-3 rounded-xl shadow-sm transition">
+                            <i class="ph-bold ph-share-network text-base"></i> Compartir lista
                         </button>
-                        <label class="flex items-center justify-center gap-1.5 bg-white border border-olive-300 hover:bg-olive-50 text-olive-700 text-xs font-semibold py-2.5 px-3 rounded-xl cursor-pointer transition">
-                            <i class="ph-bold ph-upload-simple"></i> Importar copia
-                            <input type="file" accept=".json" onchange="importRecipes(event)" class="hidden">
+                        <button type="button" onclick="exportRecipes()" class="flex items-center justify-center gap-1.5 bg-olive-600 hover:bg-olive-700 text-white text-xs font-semibold py-3 px-3 rounded-xl shadow-sm transition">
+                            <i class="ph-bold ph-download-simple text-base"></i> Guardar copia
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-cream border border-stone-200 p-4 rounded-2xl space-y-3">
+                    <h3 class="font-display font-bold text-sm text-stone-800 flex items-center gap-1.5">
+                        <i class="ph-bold ph-folder-plus text-terracotta-500"></i> Meter recetas (.json)
+                    </h3>
+                    <p class="text-xs text-stone-600 leading-relaxed">
+                        Suma recetas a las que ya tienes o cambia toda la lista.
+                    </p>
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <label class="flex items-center justify-center gap-1.5 bg-white border border-stone-300 hover:border-terracotta-400 text-stone-800 text-xs font-semibold py-2.5 px-3 rounded-xl cursor-pointer shadow-sm transition">
+                            <i class="ph-bold ph-plus-circle text-terracotta-500"></i> Añadir a mi lista
+                            <input type="file" accept=".json" onchange="importRecipes(event, 'merge')" class="hidden">
+                        </label>
+                        <label class="flex items-center justify-center gap-1.5 bg-white border border-stone-200 hover:bg-stone-100 text-stone-600 text-xs font-semibold py-2.5 px-3 rounded-xl cursor-pointer transition">
+                            <i class="ph-bold ph-arrows-clockwise"></i> Cambiar todo
+                            <input type="file" accept=".json" onchange="importRecipes(event, 'replace')" class="hidden">
                         </label>
                     </div>
                 </div>
 
-                <div class="bg-cream border border-stone-200 p-4 rounded-2xl space-y-2.5">
-                    <h3 class="font-display font-bold text-sm text-stone-800 flex items-center gap-1.5">
-                        <i class="ph-bold ph-magic-wand text-terracotta-500"></i> Orden para tu chat de Gemini
-                    </h3>
-                    <p class="text-xs text-stone-600 leading-relaxed">
-                        Copia esta instrucción y pégala en tu chat <strong>"Mis Recetas"</strong> de Gemini para recibir siempre las recetas listas para copiar y pegar:
-                    </p>
-                    <button type="button" onclick="copyPromptHelper()" class="w-full flex items-center justify-center gap-1.5 bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold py-2.5 rounded-xl shadow-sm transition">
-                        <i class="ph-bold ph-copy"></i> Copiar orden para Gemini
+                <div class="pt-1 relative group">
+                    <div class="hidden group-hover:block absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-72 bg-stone-800 text-white text-xs leading-relaxed p-3 rounded-2xl shadow-xl z-20 pointer-events-none text-center">
+                        Abre un nuevo chat en tu IA, nómbralo <strong>«Mis Recetas»</strong> y pega este mensaje.
+                        <div class="w-2.5 h-2.5 bg-stone-800 rotate-45 mx-auto -mb-4 mt-1.5"></div>
+                    </div>
+                    <button type="button" onclick="copyPromptHelper()" class="w-full flex items-center justify-center gap-2 bg-stone-100 hover:bg-terracotta-50 border border-stone-200 hover:border-terracotta-300 text-stone-700 hover:text-terracotta-700 text-xs font-bold py-3 px-4 rounded-xl transition">
+                        <i class="ph-fill ph-sparkle text-terracotta-500 text-base"></i> Configurar chat
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Notificación flotante (Toast) -->
+    <!-- AVISO -->
     <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-stone-800 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 transition-all">
         <i class="ph-fill ph-check-circle text-green-400 text-base"></i>
-        <span id="toastMsg">Guardado</span>
+        <span id="toastMsg">Listo</span>
     </div>
 
-    <!-- LÓGICA DE LA APLICACIÓN (Completa y verificada) -->
     <script>
         const STORAGE_KEY = 'mi_recetario_v2';
 
@@ -499,96 +485,65 @@
                 time: '18 min',
                 url: 'https://www.youtube.com/results?search_query=pechuga+pollo+jugosa+airfryer',
                 ingredients: [
-                    { text: '2 pechugas de pollo enteras', checked: false },
+                    { text: '2 pechugas de pollo', checked: false },
                     { text: '1 cucharada de aceite de oliva', checked: false },
                     { text: '1 cucharadita de pimentón dulce', checked: false },
-                    { text: '1/2 cucharadita de ajo en polvo', checked: false },
-                    { text: 'Sal y pimienta al gusto', checked: false }
+                    { text: 'Sal y pimienta', checked: false }
                 ],
-                steps: '1. Unta las pechugas con el aceite y todas las especias.\n2. Precalienta la Airfryer 2 minutos a 190ºC.\n3. Cocina 15-16 minutos dándoles la vuelta a mitad de tiempo.'
+                steps: '1. Unta el pollo con aceite, pimentón, sal y pimienta.\n2. Ponlo 15-16 minutos a 190ºC y dale la vuelta a la mitad.'
             },
             {
                 id: 'rec-2',
-                title: 'Espaguetis cremosos de calabacín y parmesano',
+                title: 'Espaguetis con calabacín y queso',
                 method: 'Placa',
                 category: 'Pasta',
                 time: '20 min',
                 url: 'https://www.youtube.com/results?search_query=pasta+cremosa+calabacin',
                 ingredients: [
                     { text: '200g de espaguetis', checked: false },
-                    { text: '1 calabacín mediano rallado', checked: false },
-                    { text: '1 diente de ajo picado', checked: false },
-                    { text: '50g de queso parmesano rallado', checked: false },
-                    { text: 'Un chorrito de nata para cocinar o agua de cocción', checked: false }
+                    { text: '1 calabacín rallado', checked: false },
+                    { text: '1 diente de ajo', checked: false },
+                    { text: '50g de queso rallado', checked: false }
                 ],
-                steps: '1. Cuece la pasta en agua con sal.\n2. Saltea el ajo y el calabacín rallado en la placa hasta que esté tierno.\n3. Añade la pasta escurrida, el parmesano y un poco del agua de cocción.'
+                steps: '1. Cuece la pasta.\n2. Dora el ajo y el calabacín en la placa.\n3. Mezcla todo con el queso y un poco de agua de cocción.'
             },
             {
                 id: 'rec-3',
-                title: 'Salmón al horno con verduras asadas',
+                title: 'Salmón al horno con verduras',
                 method: 'Horno',
                 category: 'Pescado',
                 time: '25 min',
                 url: 'https://www.youtube.com/results?search_query=salmon+al+horno+con+verduras',
                 ingredients: [
-                    { text: '2 lomos de salmón fresco', checked: false },
-                    { text: '1 pimiento rojo en tiras', checked: false },
-                    { text: '1 cebolla morada en gajos', checked: false },
-                    { text: 'Aceite de oliva, limón y eneldo', checked: false }
+                    { text: '2 lomos de salmón', checked: false },
+                    { text: '1 pimiento rojo', checked: false },
+                    { text: '1 cebolla morada', checked: false },
+                    { text: 'Aceite, limón y sal', checked: false }
                 ],
-                steps: '1. Pon las verduras en la bandeja del horno con aceite y sal 10 minutos a 200ºC.\n2. Coloca los lomos de salmón encima con un chorrito de limón.\n3. Hornea otros 12-14 minutos hasta que esté en su punto.'
-            },
-            {
-                id: 'rec-4',
-                title: 'Brócoli crujiente con queso gratinado',
-                method: 'Airfryer',
-                category: 'Verduras',
-                time: '12 min',
-                url: 'https://www.youtube.com/results?search_query=brocoli+crujiente+airfryer',
-                ingredients: [
-                    { text: '1 árbol de brócoli en ramilletes', checked: false },
-                    { text: '40g de queso rallado (mozzarella o cheddar)', checked: false },
-                    { text: 'Aceite de oliva en spray y ajo en polvo', checked: false }
-                ],
-                steps: '1. Lava y seca bien los ramilletes de brócoli.\n2. Pulveriza con aceite y ajo en polvo y cocina 9 minutos a 180ºC.\n3. Añade el queso por encima y gratina 2 minutos más.'
-            },
-            {
-                id: 'rec-5',
-                title: 'Arroz meloso de champiñones y ajo',
-                method: 'Placa',
-                category: 'Arroces',
-                time: '35 min',
-                url: 'https://www.youtube.com/results?search_query=arroz+meloso+champinones',
-                ingredients: [
-                    { text: '200g de arroz redondo', checked: false },
-                    { text: '250g de champiñones laminados', checked: false },
-                    { text: '600ml de caldo de verduras caliente', checked: false },
-                    { text: '2 dientes de ajo y perejil', checked: false }
-                ],
-                steps: '1. Sofríe el ajo y los champiñones en la placa hasta dorar.\n2. Añade el arroz y ve incorporando el caldo caliente poco a poco durante 18 minutos.'
+                steps: '1. Asa las verduras 10 minutos a 200ºC.\n2. Pon el salmón encima con limón y hornea 12-14 minutos más.'
             }
         ];
 
         let recipes = [];
-        let activeMethod = 'Todos';
+        let activeMethod = 'Placa';
         let activeCategory = 'Todas';
         let maxTimeStep = 4;
         let searchQuery = '';
         let currentDetailId = null;
 
         const TIME_STEPS = [
-            { label: 'Hasta 15 min', maxMinutes: 15 },
-            { label: 'Hasta 30 min', maxMinutes: 30 },
-            { label: 'Hasta 45 min', maxMinutes: 45 },
-            { label: 'Hasta 1 hora', maxMinutes: 60 },
+            { label: '15 minutos', maxMinutes: 15 },
+            { label: '30 minutos', maxMinutes: 30 },
+            { label: '45 minutos', maxMinutes: 45 },
+            { label: '1 hora', maxMinutes: 60 },
             { label: 'Sin límite', maxMinutes: Infinity }
         ];
 
         const METHODS = [
-            { id: 'Todos', label: 'Todos', emoji: '✨' },
             { id: 'Placa', label: 'Placa', emoji: '🔥' },
             { id: 'Horno', label: 'Horno', emoji: '♨️' },
-            { id: 'Airfryer', label: 'Airfryer', emoji: '💨' }
+            { id: 'Airfryer', label: 'Airfryer', emoji: '💨' },
+            { id: 'Todos', label: 'Todos', emoji: '🍽️' }
         ];
 
         const CATEGORIES = [
@@ -604,7 +559,6 @@
 
         function initApp() {
             loadRecipes();
-            checkMagicLinkImport();
             updateHomeCounter();
             renderFilterScreen();
             goToView('home');
@@ -641,71 +595,8 @@
             if (!el) return;
             const total = recipes.length;
             el.textContent = total === 1
-                ? '1 receta guardada · Explorar'
-                : `${total} recetas guardadas · Explorar`;
-        }
-
-        function checkMagicLinkImport() {
-            try {
-                const params = new URLSearchParams(window.location.search);
-                const encodedData = params.get('importar');
-                const titleParam = params.get('titulo');
-
-                let newRecipe = null;
-
-                if (encodedData) {
-                    const binary = atob(encodedData.replace(/-/g, '+').replace(/_/g, '/'));
-                    const bytes = new Uint8Array(binary.length);
-                    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-                    const jsonStr = new TextDecoder().decode(bytes);
-                    const data = JSON.parse(jsonStr);
-
-                    newRecipe = {
-                        id: 'rec-' + Date.now(),
-                        title: (data.titulo || data.title || 'Receta importada').trim(),
-                        method: ['Placa', 'Horno', 'Airfryer'].includes(data.metodo) ? data.metodo : 'Placa',
-                        category: CATEGORIES.some(c => c.id === data.categoria) ? data.categoria : 'Otros',
-                        time: data.tiempo || '20 min',
-                        url: data.enlace || '',
-                        ingredients: Array.isArray(data.ingredientes)
-                            ? data.ingredientes.map(t => ({ text: String(t), checked: false }))
-                            : [{ text: 'Ver enlace original', checked: false }],
-                        steps: data.pasos || ''
-                    };
-                } else if (titleParam) {
-                    const metodoParam = params.get('metodo') || 'Placa';
-                    const catParam = params.get('categoria') || 'Otros';
-                    const tiempoParam = params.get('tiempo') || '20 min';
-                    const enlaceParam = params.get('enlace') || '';
-                    const ingParam = params.get('ingredientes') || '';
-                    const pasosParam = params.get('pasos') || '';
-
-                    newRecipe = {
-                        id: 'rec-' + Date.now(),
-                        title: titleParam.trim(),
-                        method: ['Placa', 'Horno', 'Airfryer'].includes(metodoParam) ? metodoParam : 'Placa',
-                        category: CATEGORIES.some(c => c.id === catParam) ? catParam : 'Otros',
-                        time: tiempoParam.trim(),
-                        url: enlaceParam.trim(),
-                        ingredients: ingParam
-                            ? ingParam.split('|').map(t => ({ text: t.trim(), checked: false })).filter(i => i.text)
-                            : [{ text: 'Ver enlace original', checked: false }],
-                        steps: pasosParam.replace(/\|/g, '\n').trim()
-                    };
-                }
-
-                if (newRecipe) {
-                    recipes.unshift(newRecipe);
-                    saveToLocalStorage();
-                    window.history.replaceState({}, document.title, window.location.pathname);
-                    setTimeout(() => {
-                        showToast(`¡Receta "${newRecipe.title}" guardada!`);
-                        openDetailModal(newRecipe.id);
-                    }, 300);
-                }
-            } catch (e) {
-                console.error('Error al importar desde enlace mágico:', e);
-            }
+                ? '1 receta guardada'
+                : `${total} recetas guardadas`;
         }
 
         function loadRecipes() {
@@ -798,8 +689,8 @@
                     ? 'bg-stone-800 text-white border-stone-800 shadow-sm'
                     : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-100';
                 return `
-                    <button type="button" onclick="setMethodFilter('${m.id}')" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl border transition active:scale-95 ${classes}">
-                        <span class="text-lg mb-0.5">${m.emoji}</span>
+                    <button type="button" onclick="setMethodFilter('${m.id}')" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl border transition active:scale-95 ${classes}">
+                        <span class="text-base mb-0.5">${m.emoji}</span>
                         <span class="text-[11px] font-bold">${m.label}</span>
                     </button>
                 `;
@@ -810,12 +701,12 @@
                 const count = getFilteredRecipes(c.id).length;
                 const hasRecipes = count > 0;
                 return `
-                    <button type="button" onclick="selectCategoryAndShowResults('${c.id}')" class="bg-white hover:border-terracotta-400 active:scale-95 p-4 rounded-3xl border border-stone-200/90 shadow-sm flex flex-col items-center justify-center text-center transition relative ${hasRecipes ? '' : 'opacity-60'}">
-                        <span class="absolute top-2.5 right-3 text-[11px] font-bold px-2 py-0.5 rounded-full ${hasRecipes ? 'bg-terracotta-50 text-terracotta-600' : 'bg-stone-100 text-stone-400'}">
+                    <button type="button" onclick="selectCategoryAndShowResults('${c.id}')" class="bg-white hover:border-terracotta-400 active:scale-95 px-2 py-2.5 rounded-2xl border border-stone-200/90 shadow-sm flex flex-col items-center justify-center text-center transition relative ${hasRecipes ? '' : 'opacity-60'}">
+                        <span class="absolute top-1.5 right-1.5 text-sm font-extrabold px-2 py-0.5 rounded-full leading-tight ${hasRecipes ? 'bg-terracotta-100 text-terracotta-700' : 'bg-stone-100 text-stone-500'}">
                             ${count}
                         </span>
-                        <span class="text-3xl mb-1.5">${c.emoji}</span>
-                        <span class="font-display font-bold text-sm text-stone-800">${c.label}</span>
+                        <span class="text-2xl mb-1">${c.emoji}</span>
+                        <span class="font-display font-bold text-xs text-stone-800 leading-tight">${c.label}</span>
                     </button>
                 `;
             }).join('');
@@ -851,9 +742,9 @@
             const countEl = document.getElementById('resultsCount');
             const summaryEl = document.getElementById('activeFilterSummary');
 
-            const catLabel = activeCategory === 'Todas' ? '🍽️ Todas las categorías' : getCategoryEmoji(activeCategory);
+            const catLabel = activeCategory === 'Todas' ? '🍽️ Todas' : getCategoryEmoji(activeCategory);
             const methodObj = METHODS.find(m => m.id === activeMethod);
-            const methodLabel = activeMethod === 'Todos' ? '✨ Cualquier método' : `${methodObj.emoji} ${methodObj.label}`;
+            const methodLabel = activeMethod === 'Todos' ? '🍽️ Todos' : `${methodObj.emoji} ${methodObj.label}`;
             const timeLabel = `⏱ ${TIME_STEPS[maxTimeStep].label}`;
 
             summaryEl.innerHTML = `
@@ -865,17 +756,14 @@
             const filtered = getFilteredRecipes();
 
             countEl.textContent = filtered.length === 1
-                ? '1 receta disponible'
-                : `${filtered.length} recetas disponibles`;
+                ? '1 receta'
+                : `${filtered.length} recetas`;
 
             if (filtered.length === 0) {
                 listEl.innerHTML = `
                     <div class="text-center py-12 px-4 bg-white rounded-3xl border border-stone-200/80 my-2">
-                        <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-400 flex items-center justify-center mx-auto mb-3">
-                            <i class="ph ph-cooking-pot text-2xl"></i>
-                        </div>
-                        <p class="font-display font-bold text-stone-700 text-sm mb-1">No hay recetas con estos filtros</p>
-                        <p class="text-xs text-stone-500 mb-4">Prueba a subir el tiempo disponible o cambiar de categoría.</p>
+                        <p class="font-display font-bold text-stone-700 text-sm mb-1">No hay recetas aquí</p>
+                        <p class="text-xs text-stone-500 mb-4">Cambia el tiempo, el modo o la categoría.</p>
                         <button type="button" onclick="goToView('filters')" class="text-xs font-bold text-white bg-terracotta-500 px-4 py-2.5 rounded-xl">Volver a filtros</button>
                     </div>
                 `;
@@ -918,7 +806,7 @@
                 linkContainer.innerHTML = `
                     <a href="${escapeHtml(recipe.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between w-full bg-stone-900 hover:bg-stone-800 text-white px-4 py-3 rounded-2xl text-xs font-bold shadow-sm transition">
                         <span class="flex items-center gap-2">
-                            <i class="ph-fill ph-play-circle text-red-400 text-lg"></i> Ver vídeo o receta original
+                            <i class="ph-fill ph-play-circle text-red-400 text-lg"></i> Ver vídeo
                         </span>
                         <i class="ph-bold ph-arrow-square-out text-base text-stone-400"></i>
                     </a>
@@ -935,7 +823,7 @@
                     `<p class="bg-stone-50 p-3 rounded-xl border border-stone-100">${escapeHtml(line)}</p>`
                 ).join('');
             } else {
-                stepsEl.innerHTML = '<p class="text-stone-400 italic text-xs">Sin pasos detallados.</p>';
+                stepsEl.innerHTML = '<p class="text-stone-400 italic text-xs">Sin pasos.</p>';
             }
 
             document.getElementById('deleteRecipeBtn').onclick = () => deleteRecipe(id);
@@ -988,11 +876,10 @@
             if (!document.getElementById('viewResults').classList.contains('hidden')) {
                 renderResultsScreen();
             }
-            showToast('Receta eliminada');
+            showToast('Receta borrada');
         }
 
         function extractRecipeObjectFromText(raw, manualUrl = '') {
-            // Limpiar marcas de bloque de código ``` si vienen de Gemini
             const cleanedRaw = raw.replace(/^```[a-zA-Z]*\s*/gm, '').replace(/```\s*$/gm, '').trim();
             const lower = cleanedRaw.toLowerCase();
             const lines = cleanedRaw.split('\n').map(l => l.trim()).filter(Boolean);
@@ -1061,7 +948,7 @@
             }
 
             if (ingredientsList.length === 0) {
-                ingredientsList = ['Ver detalles en la receta original'];
+                ingredientsList = ['Ver vídeo'];
             }
 
             return {
@@ -1079,11 +966,10 @@
         function openAddModal() {
             document.getElementById('addModalTitle').textContent = 'Añadir nueva receta';
             document.getElementById('importTabsContainer').classList.remove('hidden');
+            document.getElementById('recipeForm').classList.add('hidden');
             document.getElementById('recipeForm').reset();
             document.getElementById('editRecipeId').value = '';
-            document.getElementById('rawUrlInput').value = '';
             document.getElementById('rawPasteInput').value = '';
-            switchAddTab('paste');
             document.getElementById('addModal').classList.remove('hidden');
         }
 
@@ -1093,6 +979,7 @@
 
             document.getElementById('addModalTitle').textContent = 'Editar receta';
             document.getElementById('importTabsContainer').classList.add('hidden');
+            document.getElementById('recipeForm').classList.remove('hidden');
             document.getElementById('editRecipeId').value = recipe.id;
             document.getElementById('fieldTitle').value = recipe.title;
             document.getElementById('fieldCategory').value = recipe.category;
@@ -1111,39 +998,19 @@
             document.getElementById('addModal').classList.add('hidden');
         }
 
-        function switchAddTab(tab) {
-            ['paste', 'manual'].forEach(t => {
-                const btn = document.getElementById(`tabBtn-${t}`);
-                if (!btn) return;
-                if (t === tab) {
-                    btn.classList.add('bg-white', 'text-stone-800', 'shadow-sm');
-                    btn.classList.remove('text-stone-600');
-                } else {
-                    btn.classList.remove('bg-white', 'text-stone-800', 'shadow-sm');
-                    btn.classList.add('text-stone-600');
-                }
-            });
-            document.getElementById('tabPanel-paste').classList.toggle('hidden', tab !== 'paste');
-        }
-
-        function parseLocalText() {
+        function parseAndSaveDirectly() {
             const raw = document.getElementById('rawPasteInput').value.trim();
-            const manualUrl = document.getElementById('rawUrlInput').value.trim();
             if (!raw) {
-                showToast('Pega primero el texto de la receta');
+                showToast('Pega la receta primero');
                 return;
             }
 
-            const parsed = extractRecipeObjectFromText(raw, manualUrl);
-            document.getElementById('fieldTitle').value = parsed.title;
-            document.querySelectorAll('input[name="method"]').forEach(r => r.checked = (r.value === parsed.method));
-            document.getElementById('fieldCategory').value = parsed.category;
-            document.getElementById('fieldTime').value = parsed.time;
-            if (parsed.url) document.getElementById('fieldUrl').value = parsed.url;
-            document.getElementById('fieldIngredients').value = parsed.ingredients.map(i => i.text).join('\n');
-            document.getElementById('fieldSteps').value = parsed.steps;
-
-            showToast('¡Ficha rellenada! Revisa y dale a Guardar');
+            const newRecipe = extractRecipeObjectFromText(raw, '');
+            recipes.unshift(newRecipe);
+            saveToLocalStorage();
+            closeAddModal();
+            goToView('home');
+            showToast(`"${newRecipe.title}" guardada`);
         }
 
         function saveRecipe(e) {
@@ -1164,7 +1031,7 @@
                 if (idx !== -1) {
                     recipes[idx] = { ...recipes[idx], title, method, category, time, url, ingredients, steps };
                 }
-                showToast('Receta actualizada');
+                showToast('Receta cambiada');
             } else {
                 const newRecipe = {
                     id: 'rec-' + Date.now(),
@@ -1177,7 +1044,7 @@
                     steps
                 };
                 recipes.unshift(newRecipe);
-                showToast('¡Receta guardada!');
+                showToast('Receta guardada');
             }
 
             saveToLocalStorage();
@@ -1201,10 +1068,48 @@
             document.body.appendChild(downloadAnchor);
             downloadAnchor.click();
             downloadAnchor.remove();
-            showToast('Copia de seguridad descargada');
+            showToast('Copia guardada');
         }
 
-        function importRecipes(event) {
+        async function shareRecipesList() {
+            const fileName = `recetas_compartidas_${new Date().toISOString().slice(0,10)}.json`;
+            const jsonContent = JSON.stringify(recipes, null, 2);
+            const shareTitle = 'Mi Recetario';
+            const shareText = `Te mando mi lista con ${recipes.length} recetas:\n\n` +
+                recipes.map((r, i) => `${i + 1}. ${r.title} (${r.method} · ${r.time})`).join('\n');
+
+            if (navigator.share) {
+                try {
+                    const file = new File([jsonContent], fileName, { type: 'application/json' });
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            title: shareTitle,
+                            text: `Te mando mi lista con ${recipes.length} recetas.`,
+                            files: [file]
+                        });
+                        return;
+                    }
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+
+                try {
+                    await navigator.share({
+                        title: shareTitle,
+                        text: shareText
+                    });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast('Abriendo WhatsApp');
+        }
+
+        function importRecipes(event, mode = 'replace') {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
@@ -1212,16 +1117,42 @@
                 try {
                     const imported = JSON.parse(e.target.result);
                     if (Array.isArray(imported)) {
-                        recipes = imported;
-                        saveToLocalStorage();
-                        closeSettingsModal();
-                        goToView('home');
-                        showToast(`Se han restaurado ${recipes.length} recetas`);
+                        if (mode === 'merge') {
+                            const existingTitles = new Set(recipes.map(r => (r.title || '').trim().toLowerCase()));
+                            let addedCount = 0;
+
+                            imported.forEach((item, idx) => {
+                                const cleanTitle = (item.title || '').trim();
+                                if (cleanTitle && !existingTitles.has(cleanTitle.toLowerCase())) {
+                                    recipes.unshift({
+                                        ...item,
+                                        id: 'rec-' + Date.now() + '-' + idx
+                                    });
+                                    existingTitles.add(cleanTitle.toLowerCase());
+                                    addedCount++;
+                                }
+                            });
+
+                            saveToLocalStorage();
+                            closeSettingsModal();
+                            goToView('home');
+                            showToast(addedCount > 0
+                                ? `Añadidas ${addedCount} recetas`
+                                : 'Ya tenías esas recetas');
+                        } else {
+                            recipes = imported;
+                            saveToLocalStorage();
+                            closeSettingsModal();
+                            goToView('home');
+                            showToast(`Lista cambiada (${recipes.length} recetas)`);
+                        }
                     } else {
-                        showToast('El archivo no tiene el formato correcto');
+                        showToast('Archivo no válido');
                     }
                 } catch (err) {
-                    showToast('Error al leer el archivo');
+                    showToast('Error al leer archivo');
+                } finally {
+                    event.target.value = '';
                 }
             };
             reader.readAsText(file);
@@ -1232,7 +1163,7 @@
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text).then(() => {
-                    showToast('Orden copiada para Gemini');
+                    showToast('Orden copiada');
                 }).catch(() => fallbackCopy(text));
             } else {
                 fallbackCopy(text);
@@ -1246,14 +1177,14 @@
             temp.select();
             document.execCommand('copy');
             document.body.removeChild(temp);
-            showToast('Orden copiada para Gemini');
+            showToast('Orden copiada');
         }
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
             document.getElementById('toastMsg').textContent = msg;
             toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 2600);
+            setTimeout(() => toast.classList.add('hidden'), 2400);
         }
 
         function escapeHtml(str) {
@@ -1263,7 +1194,6 @@
             }[m]));
         }
 
-        // Arrancar la app al cargar
         initApp();
     </script>
 </body>
