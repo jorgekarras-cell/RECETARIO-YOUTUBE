@@ -17,27 +17,21 @@
                 canvas.width = 512;
                 canvas.height = 512;
                 const ctx = canvas.getContext('2d');
-                // Fondo terracota cálido
                 ctx.fillStyle = '#DF643C';
                 ctx.fillRect(0, 0, 512, 512);
-                // Sutil brillo superior
                 const grad = ctx.createLinearGradient(0, 0, 512, 512);
                 grad.addColorStop(0, 'rgba(255,255,255,0.18)');
                 grad.addColorStop(1, 'rgba(0,0,0,0.12)');
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, 512, 512);
-                // Icono central de olla/cocina minimalista en blanco
                 ctx.fillStyle = '#FFFFFF';
-                // Cuerpo de la olla
                 ctx.beginPath();
                 ctx.roundRect(126, 210, 260, 155, [12, 12, 48, 48]);
                 ctx.fill();
-                // Asas laterales
                 ctx.beginPath();
                 ctx.roundRect(92, 232, 28, 44, 12);
                 ctx.roundRect(392, 232, 28, 44, 12);
                 ctx.fill();
-                // Tapa y pomo
                 ctx.beginPath();
                 ctx.roundRect(116, 182, 280, 20, 10);
                 ctx.roundRect(226, 154, 60, 22, 11);
@@ -135,7 +129,7 @@
 
                 <!-- LOS DOS BOTONES PRINCIPALES -->
                 <div class="space-y-4 max-w-sm mx-auto">
-                    <button type="button" onclick="goToView('filters')" class="w-full bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.98] text-white p-5 rounded-3xl shadow-lg shadow-terracotta-500/25 flex items-center justify-between transition group">
+                    <button type="button" onclick="goToView('filters')" class="w-full bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.98] text-white p-5 rounded-3xl shadow-lg shadow-terracotta-500/25 flex items-center justify-between transition group cursor-pointer">
                         <div class="flex items-center gap-4 text-left">
                             <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
                                 <i class="ph-fill ph-book-open-text text-2xl"></i>
@@ -148,7 +142,7 @@
                         <i class="ph-bold ph-caret-right text-xl text-white/80 group-hover:translate-x-1 transition"></i>
                     </button>
 
-                    <button type="button" onclick="openAddModal()" class="w-full bg-white hover:bg-stone-50 active:scale-[0.98] text-stone-800 border-2 border-stone-200 p-5 rounded-3xl shadow-sm flex items-center justify-between transition group">
+                    <button type="button" onclick="openAddModal()" class="w-full bg-white hover:bg-stone-50 active:scale-[0.98] text-stone-800 border-2 border-stone-200 p-5 rounded-3xl shadow-sm flex items-center justify-between transition group cursor-pointer">
                         <div class="flex items-center gap-4 text-left">
                             <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-700 flex items-center justify-center shrink-0">
                                 <i class="ph-bold ph-plus text-2xl"></i>
@@ -473,14 +467,13 @@
 
                 <div class="bg-cream border border-stone-200 p-4 rounded-2xl space-y-2.5">
                     <h3 class="font-display font-bold text-sm text-stone-800 flex items-center gap-1.5">
-                        <i class="ph-bold ph-magic-wand text-terracotta-500"></i> Enlace Mágico de 1 toque (Gemini)
+                        <i class="ph-bold ph-magic-wand text-terracotta-500"></i> Orden para tu chat de Gemini
                     </h3>
                     <p class="text-xs text-stone-600 leading-relaxed">
-                        Pega aquí la dirección web de tu app (cuando la subas a Netlify/GitHub) y copia la orden para tu chat <strong>"Mis Recetas"</strong> de Gemini:
+                        Copia esta instrucción y pégala en tu chat <strong>"Mis Recetas"</strong> de Gemini para recibir siempre las recetas listas para copiar y pegar:
                     </p>
-                    <input type="url" id="appBaseUrlInput" oninput="saveAppBaseUrl(this.value)" placeholder="https://tu-recetario.netlify.app" class="w-full px-3 py-2 text-xs bg-white border border-stone-300 rounded-xl focus:outline-none focus:border-terracotta-500">
                     <button type="button" onclick="copyPromptHelper()" class="w-full flex items-center justify-center gap-1.5 bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold py-2.5 rounded-xl shadow-sm transition">
-                        <i class="ph-bold ph-copy"></i> Copiar orden mágica para Gemini
+                        <i class="ph-bold ph-copy"></i> Copiar orden para Gemini
                     </button>
                 </div>
             </div>
@@ -493,10 +486,9 @@
         <span id="toastMsg">Guardado</span>
     </div>
 
-    <!-- LÓGICA DE LA APLICACIÓN (Depurada y verificada) -->
+    <!-- LÓGICA DE LA APLICACIÓN (Completa y verificada) -->
     <script>
         const STORAGE_KEY = 'mi_recetario_v2';
-        const BASE_URL_KEY = 'mi_recetario_base_url';
 
         const DEFAULT_RECIPES = [
             {
@@ -612,30 +604,45 @@
 
         function initApp() {
             loadRecipes();
-            loadAppBaseUrl();
             checkMagicLinkImport();
             updateHomeCounter();
             renderFilterScreen();
             goToView('home');
         }
 
-        function loadAppBaseUrl() {
-            const input = document.getElementById('appBaseUrlInput');
-            if (!input) return;
-            try {
-                const saved = localStorage.getItem(BASE_URL_KEY);
-                if (saved) {
-                    input.value = saved;
-                } else if (window.location.protocol.startsWith('http')) {
-                    input.value = window.location.origin + window.location.pathname;
-                }
-            } catch (e) {}
+        function goToView(viewName) {
+            const views = {
+                home: document.getElementById('viewHome'),
+                filters: document.getElementById('viewFilters'),
+                results: document.getElementById('viewResults')
+            };
+
+            Object.values(views).forEach(el => {
+                if (el) el.classList.add('hidden');
+            });
+
+            if (views[viewName]) {
+                views[viewName].classList.remove('hidden');
+            }
+
+            if (viewName === 'home') {
+                updateHomeCounter();
+            } else if (viewName === 'filters') {
+                renderFilterScreen();
+            } else if (viewName === 'results') {
+                renderResultsScreen();
+            }
+
+            window.scrollTo(0, 0);
         }
 
-        function saveAppBaseUrl(val) {
-            try {
-                localStorage.setItem(BASE_URL_KEY, val.trim());
-            } catch (e) {}
+        function updateHomeCounter() {
+            const el = document.getElementById('homeRecipesCount');
+            if (!el) return;
+            const total = recipes.length;
+            el.textContent = total === 1
+                ? '1 receta guardada · Explorar'
+                : `${total} recetas guardadas · Explorar`;
         }
 
         function checkMagicLinkImport() {
@@ -718,9 +725,7 @@
         function saveToLocalStorage() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
-            } catch (e) {
-                // Ignorar si el almacenamiento está restringido en vista previa
-            }
+            } catch (e) {}
             updateHomeCounter();
         }
 
@@ -987,13 +992,15 @@
         }
 
         function extractRecipeObjectFromText(raw, manualUrl = '') {
-            const lower = raw.toLowerCase();
-            const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+            // Limpiar marcas de bloque de código ``` si vienen de Gemini
+            const cleanedRaw = raw.replace(/^```[a-zA-Z]*\s*/gm, '').replace(/```\s*$/gm, '').trim();
+            const lower = cleanedRaw.toLowerCase();
+            const lines = cleanedRaw.split('\n').map(l => l.trim()).filter(Boolean);
 
             let url = (manualUrl || '').trim();
             if (!url) {
                 const linkLine = lines.find(l => l.toLowerCase().replace(/\*/g, '').startsWith('enlace:'));
-                const urlMatch = (linkLine || raw).match(/https?:\/\/[^\s\]\)>"']+/);
+                const urlMatch = (linkLine || cleanedRaw).match(/https?:\/\/[^\s\]\)>"']+/);
                 url = urlMatch ? urlMatch[0].replace(/[.,;]+$/, '') : '';
             }
 
@@ -1018,7 +1025,7 @@
             let category = 'Otros';
             if (catSource.match(/pasta|espagueti|macarron|tallarin|lasaña|ravioli/)) category = 'Pasta';
             else if (catSource.match(/arroz|arroces|paella|risotto/)) category = 'Arroces';
-            else if (catSource.match(/carne|pollo|ternera|cerdo|lomo|solomillo|albóndiga|hamburguesa/)) category = 'Carne';
+            else if (catSource.match(/carne|pollo|ternera|cerdo|lomo|solomillo|albóndiga|hamburguesa|burger/)) category = 'Carne';
             else if (catSource.match(/pescado|salmón|salmon|merluza|bacalao|atún|atun|gamba|langostino|calamar/)) category = 'Pescado';
             else if (catSource.match(/verdura|brócoli|brocoli|calabacín|calabacin|ensalada|berenjena|pimiento|champiñ/)) category = 'Verduras';
             else if (catSource.match(/aperitivo|tapa|picoteo|croqueta|tosta|canapé|canape|bruschetta|dip/)) category = 'Aperitivos';
@@ -1175,10 +1182,7 @@
 
             saveToLocalStorage();
             closeAddModal();
-            renderFilterScreen();
-            if (!document.getElementById('viewResults').classList.contains('hidden')) {
-                renderResultsScreen();
-            }
+            goToView('home');
         }
 
         function openSettingsModal() {
@@ -1210,11 +1214,8 @@
                     if (Array.isArray(imported)) {
                         recipes = imported;
                         saveToLocalStorage();
-                        renderFilterScreen();
-                        if (!document.getElementById('viewResults').classList.contains('hidden')) {
-                            renderResultsScreen();
-                        }
                         closeSettingsModal();
+                        goToView('home');
                         showToast(`Se han restaurado ${recipes.length} recetas`);
                     } else {
                         showToast('El archivo no tiene el formato correcto');
@@ -1227,18 +1228,25 @@
         }
 
         function copyPromptHelper() {
-            const savedUrl = (document.getElementById('appBaseUrlInput')?.value || '').trim() || 'https://TU-APP.netlify.app';
-            const cleanBaseUrl = savedUrl.replace(/\/+$/, '');
+            const text = `Cuando te pase un vídeo o receta, NO pongas ningún enlace clicable fuera del texto. Escríbeme toda la ficha dentro de un bloque de código (con triple acento grave \`\`\` al inicio y al final) usando exactamente estas líneas:\n\nTítulo: [Nombre del plato]\nMétodo: [Placa, Horno o Airfryer]\nCategoría: [Arroces, Pasta, Carne, Pescado, Verduras, Aperitivos, Postres u Otros]\nTiempo: [Ej. 20 min]\nEnlace: [URL original en texto plano]\nIngredientes:\n- [Ingrediente 1]\n- [Ingrediente 2]\nPasos:\n1. [Paso 1]\n2. [Paso 2]`;
 
-            const text = `Analiza esta receta y respóndeme con la ficha y al final un enlace directo para guardarla en mi app.\n\n1. Ficha:\nTítulo: [Nombre]\nMétodo: [Placa, Horno o Airfryer]\nCategoría: [Arroces, Pasta, Carne, Pescado, Verduras, Aperitivos, Postres u Otros]\nTiempo: [Ej. 20 min]\nEnlace: [URL exacta sin modificar]\nIngredientes:\n- ...\nPasos:\n1. ...\n\n2. Al final de tu respuesta, genera un enlace clicable con este formato exacto (sustituyendo los valores codificados para URL, separando ingredientes con %7C y pasos con %7C):\n${cleanBaseUrl}/?titulo=TITULO&metodo=METODO&categoria=CATEGORIA&tiempo=TIEMPO&enlace=URL_ORIGINAL&ingredientes=ING1%7CING2&pasos=PASO1%7CPASO2`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('Orden copiada para Gemini');
+                }).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
 
+        function fallbackCopy(text) {
             const temp = document.createElement('textarea');
             temp.value = text;
             document.body.appendChild(temp);
             temp.select();
             document.execCommand('copy');
             document.body.removeChild(temp);
-            showToast('Orden mágica copiada para Gemini');
+            showToast('Orden copiada para Gemini');
         }
 
         function showToast(msg) {
@@ -1254,6 +1262,9 @@
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
             }[m]));
         }
+
+        // Arrancar la app al cargar
+        initApp();
     </script>
 </body>
 </html>
