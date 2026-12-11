@@ -147,37 +147,62 @@
                         </div>
                         <i class="ph-bold ph-caret-right text-xl text-stone-400 group-hover:translate-x-1 transition"></i>
                     </button>
-                </div>
-            </div>
 
-            <div class="text-center text-[11px] text-stone-400">
-                Guardado en tu móvil
+                    <button type="button" onclick="openVoiceSearchModal()" class="w-full bg-olive-50 hover:bg-olive-200/50 active:scale-[0.98] text-olive-700 border border-olive-200 p-4 rounded-3xl shadow-sm flex items-center justify-between transition group cursor-pointer">
+                        <div class="flex items-center gap-3.5 text-left">
+                            <div class="w-10 h-10 rounded-2xl bg-olive-600 text-white flex items-center justify-center shrink-0">
+                                <i class="ph-fill ph-microphone text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="block font-display font-extrabold text-base leading-tight">Oye, búscame</span>
+                                <span class="text-xs text-olive-600 font-medium">Buscar ideas en YouTube por voz</span>
+                            </div>
+                        </div>
+                        <i class="ph-bold ph-magnifying-glass text-lg text-olive-600 group-hover:scale-110 transition"></i>
+                    </button>
+                </div>
             </div>
         </section>
 
-        <!-- PANTALLA 2: FILTROS -->
+        <!-- PANTALLA 2: FILTROS VISUALES + BUSCADOR -->
         <section id="viewFilters" class="hidden flex-1 flex flex-col">
             <header class="sticky top-0 z-20 bg-cream/95 backdrop-blur-md border-b border-stone-200/80 px-4 py-3 flex items-center justify-between">
-                <button type="button" onclick="goToView('home')" class="flex items-center gap-1.5 text-sm font-bold text-stone-600 hover:text-stone-900 py-1 px-2 rounded-xl hover:bg-stone-200/60 transition">
+                <button type="button" onclick="goToView('home')" class="flex items-center gap-1.5 text-sm font-bold text-stone-600 hover:text-stone-900 py-1.5 px-2.5 rounded-xl hover:bg-stone-200/60 transition">
                     <i class="ph-bold ph-house text-lg"></i> Inicio
                 </button>
-                <h2 class="font-display font-extrabold text-base text-stone-800">Elige cómo cocinar</h2>
+                <h2 class="font-display font-extrabold text-base text-stone-800">Ver Recetas</h2>
                 <button type="button" onclick="openAddModal()" class="p-2 rounded-xl bg-terracotta-50 text-terracotta-600 hover:bg-terracotta-100 transition" title="Añadir receta">
                     <i class="ph-bold ph-plus text-lg"></i>
                 </button>
             </header>
 
-            <div class="p-3.5 space-y-3.5 flex-1 overflow-y-auto">
-                <!-- 1. CÓMO QUIERES COCINAR (Placa, Horno, Airfryer y Todos al final) -->
-                <div class="space-y-1.5">
+            <div class="p-3.5 space-y-3 flex-1 overflow-y-auto">
+                <!-- BUSCADOR POR PALABRA CLAVE / INGREDIENTE -->
+                <div class="relative">
+                    <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-base"></i>
+                    <input
+                        type="text"
+                        id="filterSearchInput"
+                        oninput="handleFilterScreenSearch(this.value)"
+                        onkeydown="if(event.key==='Enter'){ event.preventDefault(); selectCategoryAndShowResults('Todas'); }"
+                        placeholder="Buscar ingrediente o plato (ej. puerros)..."
+                        class="w-full pl-9 pr-9 py-2.5 bg-white border border-stone-200 rounded-2xl text-xs text-stone-800 placeholder-stone-400 shadow-sm focus:outline-none focus:border-terracotta-500"
+                    >
+                    <button type="button" id="clearFilterSearchBtn" onclick="clearFilterScreenSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 p-1">
+                        <i class="ph-fill ph-x-circle text-base"></i>
+                    </button>
+                </div>
+
+                <!-- 1. MÉTODO DE COCCIÓN (Todos por defecto) -->
+                <div class="space-y-1">
                     <span class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider px-1">
                         ¿Cómo quieres cocinar?
                     </span>
                     <div class="grid grid-cols-4 gap-1.5" id="visualMethodSelector"></div>
                 </div>
 
-                <!-- 2. TIEMPO DISPONIBLE (más estrecho) -->
-                <div class="bg-white px-3.5 py-2.5 rounded-2xl border border-stone-200/90 shadow-sm space-y-1.5">
+                <!-- 2. TIEMPO DISPONIBLE -->
+                <div class="bg-white px-3.5 py-2 rounded-2xl border border-stone-200/90 shadow-sm space-y-1">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider flex items-center gap-1">
                             <i class="ph-fill ph-clock text-terracotta-500 text-sm"></i> Tiempo disponible
@@ -198,17 +223,17 @@
                         class="w-full accent-terracotta-500 h-1.5 bg-stone-200 rounded-lg cursor-pointer"
                     >
 
-                    <div class="flex justify-between text-xs font-bold text-stone-600 px-0.5">
-                        <button type="button" onclick="setTimeStep(0)" class="py-0.5 px-1 hover:text-terracotta-600">15 minutos</button>
-                        <button type="button" onclick="setTimeStep(1)" class="py-0.5 px-1 hover:text-terracotta-600">30 minutos</button>
-                        <button type="button" onclick="setTimeStep(2)" class="py-0.5 px-1 hover:text-terracotta-600">45 minutos</button>
+                    <div class="flex justify-between text-[11px] font-bold text-stone-600 px-0.5">
+                        <button type="button" onclick="setTimeStep(0)" class="py-0.5 px-1 hover:text-terracotta-600">15 min</button>
+                        <button type="button" onclick="setTimeStep(1)" class="py-0.5 px-1 hover:text-terracotta-600">30 min</button>
+                        <button type="button" onclick="setTimeStep(2)" class="py-0.5 px-1 hover:text-terracotta-600">45 min</button>
                         <button type="button" onclick="setTimeStep(3)" class="py-0.5 px-1 hover:text-terracotta-600">1 hora</button>
                         <button type="button" onclick="setTimeStep(4)" class="py-0.5 px-1 hover:text-terracotta-600">Sin límite</button>
                     </div>
                 </div>
 
-                <!-- 3. CATEGORÍAS COMPACTAS + VER TODAS -->
-                <div class="space-y-2">
+                <!-- 3. CATEGORÍAS COMPACTAS + BOTÓN VER TODAS -->
+                <div class="space-y-1.5">
                     <span class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider px-1">
                         Elige una categoría para ver recetas
                     </span>
@@ -293,6 +318,30 @@
                         Pasos
                     </h3>
                     <div id="detailSteps" class="space-y-3 text-sm text-stone-700 leading-relaxed"></div>
+                </div>
+
+                <!-- BLOQUE DE NOTAS PERSONALES -->
+                <div class="bg-amber-50/80 border border-amber-200/90 p-3.5 rounded-2xl space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display font-bold text-sm text-amber-900 flex items-center gap-1.5">
+                            <i class="ph-fill ph-note-pencil text-amber-600 text-lg"></i>
+                            Mis notas y trucos
+                        </h3>
+                        <span id="noteSavedBadge" class="hidden text-[11px] font-bold text-olive-700 bg-olive-50 px-2 py-0.5 rounded-full border border-olive-200">
+                            Guardada
+                        </span>
+                    </div>
+                    <textarea
+                        id="detailNotesInput"
+                        rows="3"
+                        placeholder="Apunta aquí mejoras (ej. menos tiempo de cocción, añadir un poco de mantequilla...)"
+                        class="w-full p-2.5 text-xs text-stone-800 bg-white border border-amber-200 rounded-xl focus:outline-none focus:border-amber-500 leading-relaxed"
+                    ></textarea>
+                    <div class="flex justify-end">
+                        <button type="button" onclick="saveRecipeNote()" class="inline-flex items-center gap-1.5 bg-amber-600 hover:bg-amber-700 active:scale-95 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition">
+                            <i class="ph-bold ph-floppy-disk"></i> Guardar nota
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -396,6 +445,11 @@
                     <textarea id="fieldSteps" rows="3" class="w-full p-3 text-sm bg-cream/60 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:border-terracotta-500"></textarea>
                 </div>
 
+                <div>
+                    <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">Mis notas y mejoras</label>
+                    <textarea id="fieldNotes" rows="2" placeholder="Ej. Añadir mantequilla al final o bajar 2 minutos..." class="w-full p-3 text-sm bg-amber-50/50 border border-amber-200 rounded-xl focus:bg-white focus:outline-none focus:border-amber-500"></textarea>
+                </div>
+
                 <div class="pt-2">
                     <button type="submit" class="w-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-display font-bold py-3.5 rounded-2xl shadow-md transition">
                         Guardar receta
@@ -467,6 +521,48 @@
         </div>
     </div>
 
+    <!-- MODAL 4: OYE, BÚSCAME (Búsqueda rápida en YouTube) -->
+    <div id="voiceSearchModal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col animate-slide-up overflow-hidden">
+            <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-olive-50/70">
+                <h2 class="font-display font-extrabold text-lg text-olive-700 flex items-center gap-2">
+                    <i class="ph-fill ph-microphone text-olive-600"></i> Oye, búscame
+                </h2>
+                <button type="button" onclick="closeVoiceSearchModal()" class="p-2.5 rounded-xl bg-white text-stone-600 hover:bg-stone-200 transition" title="Inicio">
+                    <i class="ph-bold ph-house text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <p class="text-xs text-stone-600 leading-relaxed">
+                    Pulsa el micrófono (o usa el dictado de tu teclado) y di qué te apetece cocinar.
+                </p>
+
+                <div class="relative">
+                    <input
+                        type="text"
+                        id="voiceQueryInput"
+                        placeholder="Ej. receta rápida fácil airfryer pollo..."
+                        class="w-full pl-4 pr-12 py-3.5 text-sm bg-cream border border-stone-200 rounded-2xl focus:bg-white focus:outline-none focus:border-olive-600"
+                    >
+                    <button type="button" id="micRecordBtn" onclick="startVoiceRecognition()" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-olive-600 hover:bg-olive-700 text-white flex items-center justify-center transition" title="Hablar ahora">
+                        <i class="ph-fill ph-microphone text-lg"></i>
+                    </button>
+                </div>
+
+                <div id="voiceStatusText" class="hidden text-xs font-semibold text-terracotta-600 flex items-center gap-1.5 px-1">
+                    <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-ping"></span> Escuchando... habla ahora
+                </div>
+
+                <div class="grid grid-cols-1 gap-2.5 pt-1">
+                    <button type="button" onclick="searchOnYouTube()" class="w-full bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white font-display font-bold text-sm py-3.5 rounded-2xl shadow-md flex items-center justify-center gap-2 transition">
+                        <i class="ph-fill ph-youtube-logo text-xl"></i> Buscar en YouTube
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- AVISO -->
     <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-stone-800 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 transition-all">
         <i class="ph-fill ph-check-circle text-green-400 text-base"></i>
@@ -490,7 +586,8 @@
                     { text: '1 cucharadita de pimentón dulce', checked: false },
                     { text: 'Sal y pimienta', checked: false }
                 ],
-                steps: '1. Unta el pollo con aceite, pimentón, sal y pimienta.\n2. Ponlo 15-16 minutos a 190ºC y dale la vuelta a la mitad.'
+                steps: '1. Unta el pollo con aceite, pimentón, sal y pimienta.\n2. Ponlo 15-16 minutos a 190ºC y dale la vuelta a la mitad.',
+                notes: ''
             },
             {
                 id: 'rec-2',
@@ -505,7 +602,8 @@
                     { text: '1 diente de ajo', checked: false },
                     { text: '50g de queso rallado', checked: false }
                 ],
-                steps: '1. Cuece la pasta.\n2. Dora el ajo y el calabacín en la placa.\n3. Mezcla todo con el queso y un poco de agua de cocción.'
+                steps: '1. Cuece la pasta.\n2. Dora el ajo y el calabacín en la placa.\n3. Mezcla todo con el queso y un poco de agua de cocción.',
+                notes: ''
             },
             {
                 id: 'rec-3',
@@ -520,12 +618,13 @@
                     { text: '1 cebolla morada', checked: false },
                     { text: 'Aceite, limón y sal', checked: false }
                 ],
-                steps: '1. Asa las verduras 10 minutos a 200ºC.\n2. Pon el salmón encima con limón y hornea 12-14 minutos más.'
+                steps: '1. Asa las verduras 10 minutos a 200ºC.\n2. Pon el salmón encima con limón y hornea 12-14 minutos más.',
+                notes: ''
             }
         ];
 
         let recipes = [];
-        let activeMethod = 'Placa';
+        let activeMethod = 'Todos';
         let activeCategory = 'Todas';
         let maxTimeStep = 4;
         let searchQuery = '';
@@ -582,8 +681,16 @@
             if (viewName === 'home') {
                 updateHomeCounter();
             } else if (viewName === 'filters') {
+                const filterInput = document.getElementById('filterSearchInput');
+                if (filterInput) filterInput.value = searchQuery;
+                const clearBtn = document.getElementById('clearFilterSearchBtn');
+                if (clearBtn) clearBtn.classList.toggle('hidden', !searchQuery);
                 renderFilterScreen();
             } else if (viewName === 'results') {
+                const resInput = document.getElementById('searchInput');
+                if (resInput) resInput.value = searchQuery;
+                const clearResBtn = document.getElementById('clearSearchBtn');
+                if (clearResBtn) clearResBtn.classList.toggle('hidden', !searchQuery);
                 renderResultsScreen();
             }
 
@@ -649,9 +756,24 @@
                 const matchCat = targetCat === 'Todas' || r.category === targetCat;
                 const matchSearch = !searchQuery ||
                     r.title.toLowerCase().includes(searchQuery) ||
-                    r.ingredients.some(i => i.text.toLowerCase().includes(searchQuery));
+                    r.ingredients.some(i => i.text.toLowerCase().includes(searchQuery)) ||
+                    (r.steps && r.steps.toLowerCase().includes(searchQuery)) ||
+                    (r.notes && r.notes.toLowerCase().includes(searchQuery));
                 return matchTime && matchMethod && matchCat && matchSearch;
             });
+        }
+
+        function handleFilterScreenSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearFilterSearchBtn');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !searchQuery);
+            renderFilterScreen();
+        }
+
+        function clearFilterScreenSearch() {
+            const input = document.getElementById('filterSearchInput');
+            if (input) input.value = '';
+            handleFilterScreenSearch('');
         }
 
         function handleTimeSlider(val) {
@@ -674,10 +796,6 @@
 
         function selectCategoryAndShowResults(category) {
             activeCategory = category;
-            searchQuery = '';
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput) searchInput.value = '';
-            document.getElementById('clearSearchBtn').classList.add('hidden');
             goToView('results');
         }
 
@@ -746,11 +864,15 @@
             const methodObj = METHODS.find(m => m.id === activeMethod);
             const methodLabel = activeMethod === 'Todos' ? '🍽️ Todos' : `${methodObj.emoji} ${methodObj.label}`;
             const timeLabel = `⏱ ${TIME_STEPS[maxTimeStep].label}`;
+            const searchBadge = searchQuery
+                ? `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-olive-600 text-white">🔍 "${escapeHtml(searchQuery)}"</span>`
+                : '';
 
             summaryEl.innerHTML = `
                 <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-terracotta-500 text-white">${catLabel}</span>
                 <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-stone-800 text-white">${methodLabel}</span>
                 <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-700">${timeLabel}</span>
+                ${searchBadge}
             `;
 
             const filtered = getFilteredRecipes();
@@ -826,6 +948,15 @@
                 stepsEl.innerHTML = '<p class="text-stone-400 italic text-xs">Sin pasos.</p>';
             }
 
+            const notesInput = document.getElementById('detailNotesInput');
+            if (notesInput) {
+                notesInput.value = recipe.notes || '';
+            }
+            const noteSavedBadge = document.getElementById('noteSavedBadge');
+            if (noteSavedBadge) {
+                noteSavedBadge.classList.add('hidden');
+            }
+
             document.getElementById('deleteRecipeBtn').onclick = () => deleteRecipe(id);
             document.getElementById('editRecipeBtn').onclick = () => {
                 closeDetailModal();
@@ -833,6 +964,20 @@
             };
 
             document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function saveRecipeNote() {
+            const recipe = recipes.find(r => r.id === currentDetailId);
+            if (!recipe) return;
+            const notesInput = document.getElementById('detailNotesInput');
+            recipe.notes = notesInput ? notesInput.value.trim() : '';
+            saveToLocalStorage();
+            const badge = document.getElementById('noteSavedBadge');
+            if (badge) {
+                badge.classList.remove('hidden');
+                setTimeout(() => badge.classList.add('hidden'), 2200);
+            }
+            showToast('Nota guardada en la receta');
         }
 
         function renderDetailIngredients(recipe) {
@@ -959,7 +1104,8 @@
                 time,
                 url,
                 ingredients: ingredientsList.map(text => ({ text, checked: false })),
-                steps
+                steps,
+                notes: ''
             };
         }
 
@@ -987,6 +1133,7 @@
             document.getElementById('fieldUrl').value = recipe.url || '';
             document.getElementById('fieldIngredients').value = recipe.ingredients.map(i => i.text).join('\n');
             document.getElementById('fieldSteps').value = recipe.steps || '';
+            document.getElementById('fieldNotes').value = recipe.notes || '';
 
             const radios = document.querySelectorAll('input[name="method"]');
             radios.forEach(r => r.checked = (r.value === recipe.method));
@@ -1023,13 +1170,14 @@
             const url = document.getElementById('fieldUrl').value.trim();
             const ingredientsRaw = document.getElementById('fieldIngredients').value.split('\n').map(l => l.trim()).filter(Boolean);
             const steps = document.getElementById('fieldSteps').value.trim();
+            const notes = document.getElementById('fieldNotes').value.trim();
 
             const ingredients = ingredientsRaw.map(text => ({ text, checked: false }));
 
             if (editId) {
                 const idx = recipes.findIndex(r => r.id === editId);
                 if (idx !== -1) {
-                    recipes[idx] = { ...recipes[idx], title, method, category, time, url, ingredients, steps };
+                    recipes[idx] = { ...recipes[idx], title, method, category, time, url, ingredients, steps, notes };
                 }
                 showToast('Receta cambiada');
             } else {
@@ -1041,7 +1189,8 @@
                     time,
                     url,
                     ingredients,
-                    steps
+                    steps,
+                    notes
                 };
                 recipes.unshift(newRecipe);
                 showToast('Receta guardada');
@@ -1058,6 +1207,65 @@
 
         function closeSettingsModal() {
             document.getElementById('settingsModal').classList.add('hidden');
+        }
+
+        function openVoiceSearchModal() {
+            document.getElementById('voiceQueryInput').value = '';
+            document.getElementById('voiceStatusText').classList.add('hidden');
+            document.getElementById('voiceSearchModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('voiceQueryInput').focus(), 150);
+        }
+
+        function closeVoiceSearchModal() {
+            document.getElementById('voiceSearchModal').classList.add('hidden');
+        }
+
+        function startVoiceRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                showToast('Usa el micrófono de tu teclado iPhone');
+                document.getElementById('voiceQueryInput').focus();
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'es-ES';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            const statusEl = document.getElementById('voiceStatusText');
+            statusEl.classList.remove('hidden');
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.getElementById('voiceQueryInput').value = transcript;
+                statusEl.classList.add('hidden');
+            };
+
+            recognition.onerror = () => {
+                statusEl.classList.add('hidden');
+                showToast('Usa el micrófono del teclado para dictar');
+                document.getElementById('voiceQueryInput').focus();
+            };
+
+            recognition.onend = () => {
+                statusEl.classList.add('hidden');
+            };
+
+            recognition.start();
+        }
+
+        function searchOnYouTube() {
+            const rawQuery = document.getElementById('voiceQueryInput').value.trim();
+            if (!rawQuery) {
+                showToast('Di o escribe qué receta buscas');
+                return;
+            }
+
+            const cleanQuery = rawQuery.replace(/^(oye\s+)?b[uú]scame\s+/i, '').trim();
+            const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanQuery)}`;
+            closeVoiceSearchModal();
+            window.open(ytUrl, '_blank', 'noopener,noreferrer');
         }
 
         function exportRecipes() {
